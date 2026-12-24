@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Keyboard2Piano · 赵庆林 · 产品作品集
+  </title>
+  <link href="../../assets/style.css" rel="stylesheet"/>
+  <script defer="" src="../../assets/site.js">
+  </script>
+ </head>
+ <body id="top">
+  <header>
+   <a class="brand" href="../../index.html">
+    <i aria-hidden="true">
+    </i>
+    happycello
+   </a>
+   <nav>
+    <a href="../../index.html#work">
+     作品
+    </a>
+    <a href="https://github.com/happycello">
+     GitHub ↗
+    </a>
+    <a class="switch" href="../../en/projects/keyboard2piano/index.html">
+     EN
+    </a>
+   </nav>
+  </header>
+  <main>
+   <div class="back">
+    <a href="../../index.html#work">
+     ← 返回作品
+    </a>
+   </div>
+   <section class="row intro">
+    <div>
+     <small>
+      个人项目　·　2026.11
+     </small>
+     <h1>
+      Keyboard2Piano
+     </h1>
+     <b>
+      键间 · 浏览器乐器
+     </b>
+     <p>
+      把电脑键盘变成一架可以跟着练的钢琴。用熟悉的字母试弹，再跟着屏幕提示弹出第一句。
+     </p>
+     <p class="role">
+      我发起了键间，设计两套键位、试弹验收并推动上线。Codex 协助开发和测试。
+     </p>
+     <div class="actions">
+      <a class="primary" href="https://happycello.github.io/keyboard2piano/">
+       电脑端体验 ↗
+      </a>
+      <a href="https://github.com/happycello/keyboard2piano">
+       查看源码 ↗
+      </a>
+     </div>
+    </div>
+    <figure class="02-practice">
+     <a href="../../assets/02-practice.png">
+      <img alt="下一键提示 L，练习记录为两次命中、零次错音。" src="../../assets/02-practice.png"/>
+     </a>
+     <figcaption>
+      下一键提示 L，练习记录为两次命中、零次错音。
+     </figcaption>
+    </figure>
+   </section>
+   <div class="detail">
+    <aside>
+     <a href="#part0">
+      下一键按哪里？
+     </a>
+     <a href="#part1">
+      两根手指很难同时落下
+     </a>
+     <a href="#part2">
+      亮了，为什么没响？
+     </a>
+    </aside>
+    <div>
+     <section id="part0">
+      <h2>
+       下一键按哪里？
+      </h2>
+      <p>
+       只点亮琴键时，我还得把音高换算成电脑键位。我把字母放在演奏区，初学者可以弹对再继续，熟悉后切换到固定速度。实际试弹中，两次按下并松开 G 后，提示更新为 L。
+      </p>
+      <figure class="01-play">
+       <a href="../../assets/01-play.png">
+        <img alt="演奏区把琴键、练习提示和电脑键位放在同一视野。" loading="lazy" src="../../assets/01-play.png"/>
+       </a>
+       <figcaption>
+        演奏区把琴键、练习提示和电脑键位放在同一视野。
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part1">
+      <h2>
+       两根手指很难同时落下
+      </h2>
+      <p>
+       用数字键弹奏时，如果方向键稍晚按下，原音会先响一下。我为每个音留出 0–120 毫秒的组合时间。模拟测试里，方向键晚到 25 毫秒，默认 60 毫秒窗口只触发升八度后的音。代价是起音也会推迟，所以可以把等待调到零。
+      </p>
+      <figure class="04-number">
+       <a href="../../assets/04-number.png">
+        <img alt="按住上方向键和数字 1，检查升八度后的键位反馈。" loading="lazy" src="../../assets/04-number.png"/>
+       </a>
+       <figcaption>
+        按住上方向键和数字 1，检查升八度后的键位反馈。
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part2">
+      <h2>
+       亮了，为什么没响？
+      </h2>
+      <p>
+       我发现直接点琴键能响，实体键和屏幕映射键却都无声。沿着后两条路径排查，定位到了组合计时器的调用错误。修复后补上回归检查，项目的输入、演奏、转谱和曲库四组检查均通过。
+      </p>
+      <figure class="03-library">
+       <a href="../../assets/03-library.png">
+        <img alt="曲库含 150 个曲目条目。单旋律转谱仍是浏览器本地的信号处理实验。" loading="lazy" src="../../assets/03-library.png"/>
+       </a>
+       <figcaption>
+        曲库含 150 个曲目条目。单旋律转谱仍是浏览器本地的信号处理实验。
+       </figcaption>
+      </figure>
+     </section>
+    <section class="followup"><h2>上线后，怎样让人愿意试弹？</h2>
+     <p>我用“弹自己的名字”作为小红书冷启动主题，准备了五张宣传图。下一步想观察读者能否从手机上的图文转到电脑，独立弹完第一句。</p>
+    </section>
+     <div class="next">
+      <a href="../detective-pao/index.html">
+       下一篇 · Detective Pao →
+      </a>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <span>
+    赵庆林 · happycello
+   </span>
+   <a href="#top">
+    返回顶部 ↑
+   </a>
+  </footer>
+ </body>
+</html>

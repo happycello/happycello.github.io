@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   差序象棋 · 赵庆林 · 产品作品集
+  </title>
+  <link href="../../assets/style.css" rel="stylesheet"/>
+  <script defer="" src="../../assets/site.js">
+  </script>
+ </head>
+ <body id="top">
+  <header>
+   <a class="brand" href="../../index.html">
+    <i aria-hidden="true">
+    </i>
+    happycello
+   </a>
+   <nav>
+    <a href="../../index.html#work">
+     作品
+    </a>
+    <a href="https://github.com/happycello">
+     GitHub ↗
+    </a>
+    <a class="switch" href="../../en/projects/ranked-xiangqi/index.html">
+     EN
+    </a>
+   </nav>
+  </header>
+  <main>
+   <div class="back">
+    <a href="../../index.html#work">
+     ← 返回作品
+    </a>
+   </div>
+   <section class="row intro">
+    <div>
+     <small>
+      个人项目　·　2026.10–12
+     </small>
+     <h1>
+      差序象棋
+     </h1>
+     <b>
+      棋类规则与交互原型
+     </b>
+     <p>
+      给同类棋子加上编号，让策略从第一步落子前开始。可以自己排兵布阵，也可以一键随机开局。
+     </p>
+     <p class="role">
+      我提出玩法和规则，决定功能优先级与排序交互。Codex 协助实现、验证和部署原型。
+     </p>
+     <div class="actions">
+      <a class="primary" href="https://ranked-xiangqi.futurekitten129.chatgpt.site/">
+       在线试玩 ↗
+      </a>
+      <a href="https://github.com/happycello/ranked-xiangqi">
+       查看源码 ↗
+      </a>
+     </div>
+    </div>
+    <figure class="01-desktop-play">
+     <a href="../../assets/01-desktop-play.png">
+      <img alt="随机双人开局，棋子保持原位，双方编号公开。" src="../../assets/01-desktop-play.png"/>
+     </a>
+     <figcaption>
+      随机双人开局，棋子保持原位，双方编号公开。
+     </figcaption>
+    </figure>
+   </section>
+   <div class="detail">
+    <aside>
+     <a href="#part0">
+      車②能吃車②吗？
+     </a>
+     <a href="#part1">
+      想先布阵，还是直接开局？
+     </a>
+     <a href="#part2">
+      让人和电脑遵守同一套规则
+     </a>
+    </aside>
+    <div>
+     <section id="part0">
+      <h2>
+       車②能吃車②吗？
+      </h2>
+      <p>
+       初版只允许优先级更高的一方吃子，同号車很容易僵持。我把条件改为攻击方编号小于或等于对方。在基础走法合法时，車②能吃車②，却不能吃車①。不同兵种之间沿用原来的吃子规则。
+      </p>
+      <figure class="02-rule-guide">
+       <a href="../../assets/02-rule-guide.png">
+        <img alt="新手指南用四组例子解释吃子关系。" loading="lazy" src="../../assets/02-rule-guide.png"/>
+       </a>
+       <figcaption>
+        新手指南用四组例子解释吃子关系。
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part1">
+      <h2>
+       想先布阵，还是直接开局？
+      </h2>
+      <p>
+       原来需要反复点击切换编号。我改成按点击顺序发号，先点谁，谁就是①。编号不全时禁止确认。同屏对局中双方轮流排序，开局再统一公开。想先试玩的人可以选择随机快开。
+      </p>
+      <figure class="04-mobile-sorting">
+       <a href="../../assets/04-mobile-sorting.png">
+        <img alt="移动端排序中，另一枚車仍待选，确认按钮禁用。" loading="lazy" src="../../assets/04-mobile-sorting.png"/>
+       </a>
+       <figcaption>
+        移动端排序中，另一枚車仍待选，确认按钮禁用。
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part2">
+      <h2>
+       让人和电脑遵守同一套规则
+      </h2>
+      <p>
+       三档本地启发式棋手先过滤非法走法，再给候选动作评分。复盘时暂停电脑走棋。公开版通过了 28 项自动检查，其中一项跑了 100 次随机开局，检查坐标与编号排列。下一步想观察玩家第一次排序时会在哪里犹豫。
+      </p>
+      <figure class="03-replay">
+       <a href="../../assets/03-replay.png">
+        <img alt="两步测试对局，正在回看第 1 步。" loading="lazy" src="../../assets/03-replay.png"/>
+       </a>
+       <figcaption>
+        两步测试对局，正在回看第 1 步。
+       </figcaption>
+      </figure>
+     </section>
+     <div class="next">
+      <a href="../../index.html#work">
+       返回作品 ↑
+      </a>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <span>
+    赵庆林 · happycello
+   </span>
+   <a href="#top">
+    返回顶部 ↑
+   </a>
+  </footer>
+ </body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Keyboard2Piano · Qinglin Zhao · Product Portfolio
+  </title>
+  <link href="../../../assets/style.css" rel="stylesheet"/>
+  <script defer="" src="../../../assets/site.js">
+  </script>
+ </head>
+ <body id="top">
+  <header>
+   <a class="brand" href="../../index.html">
+    <i aria-hidden="true">
+    </i>
+    happycello
+   </a>
+   <nav>
+    <a href="../../index.html#work">
+     Work
+    </a>
+    <a href="https://github.com/happycello">
+     GitHub ↗
+    </a>
+    <a class="switch" href="../../../projects/keyboard2piano/index.html">
+     中文
+    </a>
+   </nav>
+  </header>
+  <main>
+   <div class="back">
+    <a href="../../index.html#work">
+     ← All projects
+    </a>
+   </div>
+   <section class="row intro">
+    <div>
+     <small>
+      Personal project　·　2026.11
+     </small>
+     <h1>
+      Keyboard2Piano
+     </h1>
+     <b>
+      Browser instrument
+     </b>
+     <p>
+      Turn a computer keyboard into a piano. Start with familiar letters, then follow the prompts to play a first phrase.
+     </p>
+     <p class="role">
+      I started Keyboard2Piano, designed both layouts, tested the playing experience and launched the site. Codex assisted with development and testing.
+     </p>
+     <div class="actions">
+      <a class="primary" href="https://happycello.github.io/keyboard2piano/">
+       Try on desktop ↗
+      </a>
+      <a href="https://github.com/happycello/keyboard2piano">
+       Source ↗
+      </a>
+     </div>
+    </div>
+    <figure class="02-practice">
+     <a href="../../../assets/02-practice.png">
+      <img alt="The next key is L after two correct notes and no mistakes." src="../../../assets/02-practice.png"/>
+     </a>
+     <figcaption>
+      The next key is L after two correct notes and no mistakes.
+     </figcaption>
+    </figure>
+   </section>
+   <div class="detail">
+    <aside>
+     <a href="#part0">
+      Which key comes next?
+     </a>
+     <a href="#part1">
+      Two fingers rarely land together
+     </a>
+     <a href="#part2">
+      Why did the key light up in silence?
+     </a>
+    </aside>
+    <div>
+     <section id="part0">
+      <h2>
+       Which key comes next?
+      </h2>
+      <p>
+       A highlighted piano key still left me translating a pitch into a keystroke. I put the letter directly above the computer keyboard. Practice can wait for a correct note or run at a fixed tempo. In a test run, pressing and releasing G twice advanced the prompt to L.
+      </p>
+      <figure class="01-play">
+       <a href="../../../assets/01-play.png">
+        <img alt="Piano keys, prompts and keyboard mappings share one view." loading="lazy" src="../../../assets/01-play.png"/>
+       </a>
+       <figcaption>
+        Piano keys, prompts and keyboard mappings share one view.
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part1">
+      <h2>
+       Two fingers rarely land together
+      </h2>
+      <p>
+       In number mode, pressing the arrow a little late could let the original pitch sound first. I added a per-note window of 0–120 ms. In a simulated test the arrow arrived 25 ms late, and only the raised note sounded at 60 ms. The tradeoff is a later onset, so players can turn the wait down to zero.
+      </p>
+      <figure class="04-number">
+       <a href="../../../assets/04-number.png">
+        <img alt="Holding Up and 1 highlights the note an octave higher." loading="lazy" src="../../../assets/04-number.png"/>
+       </a>
+       <figcaption>
+        Holding Up and 1 highlights the note an octave higher.
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part2">
+      <h2>
+       Why did the key light up in silence?
+      </h2>
+      <p>
+       Clicking the piano worked, but both the physical keyboard and its on-screen counterpart stayed silent. Tracing those two paths exposed a shared timer invocation error. We added a regression check after the fix. All four suites passed, covering input, playback, transcription and the library.
+      </p>
+      <figure class="03-library">
+       <a href="../../../assets/03-library.png">
+        <img alt="The library contains 150 entries. Single-melody transcription is an experimental local signal-processing feature." loading="lazy" src="../../../assets/03-library.png"/>
+       </a>
+       <figcaption>
+        The library contains 150 entries. Single-melody transcription is an experimental local signal-processing feature.
+       </figcaption>
+      </figure>
+     </section>
+    <section class="followup"><h2>What might get someone to try it?</h2>
+     <p>I prepared five Xiaohongshu graphics inviting readers to play their name. The next step is to observe whether readers can move from a phone to a computer and play their first phrase.</p>
+    </section>
+     <div class="next">
+      <a href="../detective-pao/index.html">
+       Next · Detective Pao →
+      </a>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <span>
+    Qinglin Zhao · happycello
+   </span>
+   <a href="#top">
+    Top ↑
+   </a>
+  </footer>
+ </body>
+</html>

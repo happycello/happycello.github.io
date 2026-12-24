@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Ranked Xiangqi · Qinglin Zhao · Product Portfolio
+  </title>
+  <link href="../../../assets/style.css" rel="stylesheet"/>
+  <script defer="" src="../../../assets/site.js">
+  </script>
+ </head>
+ <body id="top">
+  <header>
+   <a class="brand" href="../../index.html">
+    <i aria-hidden="true">
+    </i>
+    happycello
+   </a>
+   <nav>
+    <a href="../../index.html#work">
+     Work
+    </a>
+    <a href="https://github.com/happycello">
+     GitHub ↗
+    </a>
+    <a class="switch" href="../../../projects/ranked-xiangqi/index.html">
+     中文
+    </a>
+   </nav>
+  </header>
+  <main>
+   <div class="back">
+    <a href="../../index.html#work">
+     ← All projects
+    </a>
+   </div>
+   <section class="row intro">
+    <div>
+     <small>
+      Personal project　·　2026.10–12
+     </small>
+     <h1>
+      Ranked Xiangqi
+     </h1>
+     <b>
+      Game design prototype
+     </b>
+     <p>
+      Numbering pieces of the same type makes strategy start before the first move. Assign ranks yourself or jump into a random opening.
+     </p>
+     <p class="role">
+      I designed the rules, set priorities and refined the ranking interaction. Codex assisted with implementation, testing and deployment.
+     </p>
+     <div class="actions">
+      <a class="primary" href="https://ranked-xiangqi.futurekitten129.chatgpt.site/">
+       Play online ↗
+      </a>
+      <a href="https://github.com/happycello/ranked-xiangqi">
+       Source ↗
+      </a>
+     </div>
+    </div>
+    <figure class="01-desktop-play">
+     <a href="../../../assets/01-desktop-play.png">
+      <img alt="A random opening reveals both sets of ranks without moving the pieces." src="../../../assets/01-desktop-play.png"/>
+     </a>
+     <figcaption>
+      A random opening reveals both sets of ranks without moving the pieces.
+     </figcaption>
+    </figure>
+   </section>
+   <div class="detail">
+    <aside>
+     <a href="#part0">
+      Can a rank 2 rook take another rank 2 rook?
+     </a>
+     <a href="#part1">
+      Plan first or play immediately?
+     </a>
+     <a href="#part2">
+      One set of rules for both sides
+     </a>
+    </aside>
+    <div>
+     <section id="part0">
+      <h2>
+       Can a rank 2 rook take another rank 2 rook?
+      </h2>
+      <p>
+       Initially, only a higher-ranked piece could capture its counterpart, leaving equal rooks at an impasse. I changed the rule to allow equal ranks. On an otherwise legal move, rook 2 can take rook 2 but cannot take rook 1. Different piece types follow ordinary Xiangqi rules.
+      </p>
+      <figure class="02-rule-guide">
+       <a href="../../../assets/02-rule-guide.png">
+        <img alt="Four examples from the in-game guide." loading="lazy" src="../../../assets/02-rule-guide.png"/>
+       </a>
+       <figcaption>
+        Four examples from the in-game guide.
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part1">
+      <h2>
+       Plan first or play immediately?
+      </h2>
+      <p>
+       Cycling numbers took repeated taps. I switched to tap order so the first piece gets rank 1. Incomplete groups block confirmation. On a shared screen, players rank in turn before both sets are revealed. Random start skips setup.
+      </p>
+      <figure class="04-mobile-sorting">
+       <a href="../../../assets/04-mobile-sorting.png">
+        <img alt="One rook still needs a rank, so confirmation is disabled." loading="lazy" src="../../../assets/04-mobile-sorting.png"/>
+       </a>
+       <figcaption>
+        One rook still needs a rank, so confirmation is disabled.
+       </figcaption>
+      </figure>
+     </section>
+     <section id="part2">
+      <h2>
+       One set of rules for both sides
+      </h2>
+      <p>
+       All three heuristic opponents filter illegal moves before scoring candidates. Replay pauses the opponent. The public build passed 28 automated checks. One ran 100 random starts to verify positions and rank permutations. I’d next observe where first-time players hesitate during setup.
+      </p>
+      <figure class="03-replay">
+       <a href="../../../assets/03-replay.png">
+        <img alt="Reviewing move one of a two-move test game." loading="lazy" src="../../../assets/03-replay.png"/>
+       </a>
+       <figcaption>
+        Reviewing move one of a two-move test game.
+       </figcaption>
+      </figure>
+     </section>
+     <div class="next">
+      <a href="../../index.html#work">
+       All projects ↑
+      </a>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <span>
+    Qinglin Zhao · happycello
+   </span>
+   <a href="#top">
+    Top ↑
+   </a>
+  </footer>
+ </body>
+</html>

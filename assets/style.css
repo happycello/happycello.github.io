@@ -1,0 +1,103 @@
+* {box-sizing:border-box}
+:root {--blue:#1755a0; --ink:#192523; --muted:#52615f; --line:1px solid #d5dbd7}
+body {margin:auto; width:min(1160px,89%); background:#faf9f5; color:var(--ink); font:17px/1.75 Arial,"PingFang SC","Microsoft YaHei",sans-serif; overflow-wrap:anywhere}
+a {color:var(--blue); text-decoration:none; display:inline-flex; align-items:center; min-height:44px}
+a:hover {text-decoration:underline; text-underline-offset:5px}
+a:focus-visible {outline:3px solid var(--blue); outline-offset:3px}
+header,nav,footer,.brand,.pending,.actions {display:flex; align-items:center; gap:24px}
+header,footer {justify-content:space-between; padding:16px 0; font-size:15px}
+header {border-bottom:var(--line)}
+.brand {font:bold 23px Georgia; gap:10px; letter-spacing:-1px}
+.brand,nav a,h3 a {color:var(--ink)}
+.brand i {width:30px; height:30px; background:repeating-linear-gradient(90deg,var(--blue) 0 3px,transparent 3px 6px); transform:skewX(-12deg); clip-path:polygon(0 40%,25% 18%,46% 0,75% 25%,100% 39%,100% 60%,75% 75%,46% 100%,25% 82%,0 60%)}
+.switch {color:var(--blue); font-weight:bold}
+.hero {display:grid; grid-template-columns:53% 47%; align-items:center; padding:54px 0 62px}
+canvas {width:100%; height:clamp(240px,22vw,320px)}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {line-height:1.2; letter-spacing:-.035em}
+.hero h1 {font:700 clamp(54px,6vw,82px)/1.15 Georgia,"Songti SC",SimSun,serif; letter-spacing:-.05em}
+.edu,.roles,.role,small,figcaption,footer {color:var(--muted)}
+.edu {margin:12px 0 28px}
+.mission {font-size:clamp(19px,1.63vw,23px); font-weight:500; text-wrap:balance}
+.roles {font-size:15px; margin-top:8px}
+#work h2 {font-size:24px; padding-bottom:18px; border-bottom:2px solid var(--ink)}
+.row {display:grid; grid-template-columns:40% 54%; justify-content:space-between; align-items:center; padding:42px 0; border-bottom:var(--line)}
+.row h1,h3,.soon h1 {font-size:clamp(29px,3.15vw,46px); margin:12px 0 6px}
+.row p {margin:17px 0; max-width:26em}
+.row b {font-weight:500; color:var(--blue)}
+small {font:14px/1.6 Consolas,"Microsoft YaHei",sans-serif}
+.actions {flex-wrap:wrap; gap:8px 22px; font-size:15px; margin-top:24px}
+.primary {padding:0 19px; color:#fff; background:var(--blue); border-radius:5px}
+.primary:hover {background:#113d74; text-decoration:none}
+figure a, img {display:block; width:100%}
+figure a {cursor:zoom-in}
+img {border-radius:6px}
+article img {aspect-ratio:1.84; object-fit:cover; object-position:50% 61%}
+figcaption {font-size:14px; margin-top:9px}
+ol {background:#e2eee7; color:#205447; padding:7% 10%; list-style-position:inside; margin:0; border-radius:6px}
+li {font-size:clamp(17px,1.6vw,23px); padding:4% 0; border-bottom:1px solid #acc7bc}
+li::marker {font:16px Georgia}
+.pending {padding:35px 0; border-bottom:var(--line); flex-wrap:wrap}
+.pending a {font:bold 26px Arial}
+.pending small {margin-left:auto}
+.back {margin-top:20px; font-size:15px}
+.intro {padding-top:24px}
+.role {font-size:15px}
+.detail {display:grid; grid-template-columns:25% 65%; gap:8%; padding:48px 0}
+.detail section {padding-bottom:58px; scroll-margin-top:24px}
+.detail h2 {font-size:clamp(25px,2.4vw,34px)}
+.detail p {margin:20px 0; line-height:1.9}
+.detail img {max-height:620px; object-fit:contain; background:#f0eee7}
+figure[class="04-mobile-sorting"] img {aspect-ratio:1.35; object-fit:cover; object-position:center 74%}
+figure[class="04-mobile-sorting"] {max-width:490px; margin:auto}
+aside {position:sticky; top:24px; align-self:start; font-size:15px}
+aside a {display:flex; padding:6px 0}
+.soon {padding:12vh 0 30vh}
+footer {border-top:var(--line)}
+@media(max-width:900px){
+ body {width:92%}
+ .row {grid-template-columns:44% 52%}
+ .hero {grid-template-columns:60% 40%}
+}
+@media(max-width:767px){
+ body {width:calc(100% - 40px);font-size:16px}
+ header,nav {gap:14px; font-size:14px}
+ .brand {font-size:20px; gap:5px}
+ .brand i {width:22px}
+ .hero,.row,.detail {display:block}
+ .hero {padding:36px 0 16px}
+ .edu,.roles {font-size:14px; text-wrap:pretty}
+ .edu {margin-bottom:18px}
+ .mission span {display:block}
+ canvas {height:155px; margin-top:12px}
+ .row {padding:28px 0}
+ article.row {display:flex; flex-direction:column; align-items:stretch}
+ article.row>div {display:contents}
+ article figure {order:1}
+ article p {order:2; margin-bottom:0}
+ article .actions {order:3}
+ .row figure {margin-top:20px}
+ .row h1,h3 {font-size:clamp(28px,7.9vw,36px)}
+ .pending {display:grid;gap:4px}
+ .pending small {margin:0}
+ aside {position:static; border-bottom:var(--line); padding-bottom:20px; margin-bottom:32px}
+ .detail {padding:20px 0}
+ .detail section {padding-bottom:38px}
+ footer {font-size:13px;gap:6px}
+}
+@media(max-width:380px){
+ .brand i {display:none}
+ header,nav {gap:10px}
+ .actions {gap:6px 14px}
+ .primary {padding:0 12px}
+}
+
+article .pao img {aspect-ratio:4/3}
+.detail .pao + .pao {margin-top:32px}
+.detail .pao img {max-height:none}
+
+
+.download {margin-top:12px; font-size:15px; font-weight:bold}
+.soon .followup {max-width:38em; margin-top:40px}
+.soon .followup h2 {font-size:22px; margin-bottom:14px}
+
