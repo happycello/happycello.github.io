@@ -35,20 +35,58 @@
      ← All projects
     </a>
    </div>
-   <section class="soon">
-    <small>
-     In development
-    </small>
-    <h1>
-     Project Pentad
-    </h1>
-    <p>
-     AI system for math problem generation and quality evaluation
-    </p>
-    <section class="followup"><h2>Planned work</h2>
-     <p>I plan to generate families of related math problems at different difficulty levels. The proposed review process uses multiple models for generation, independent solving and counterexample checks, followed by blind human review.</p>
-    </section>
-   </section>
+   <section class="row intro" id="motivation">
+    <div>
+     <small>Independent AI education project · Research Prototype / In Development</small>
+     <h1>Project Pentad</h1>
+     <b>AI for Mathematics Education</b>
+     <p class="pentad-tagline" lang="en">Beautiful Problems at Every Level.</p>
+     <p>My competition and tutoring experience prompted a question. When a condition changes, can students still recognize the idea? I designed families of high school math problems with hints that reveal one step at a time.</p><a class="primary" href="#results">View results ↓</a></div>
+<figure class="pentad-shot"><a href="../../../assets/pentad-student.png"><img src="../../../assets/pentad-student.png" alt="Sequence exercise with three hints revealed and H4 available"></a><figcaption>Learner view · Local synthetic example with on-demand hints</figcaption></figure></section>
+<div class="detail pentad"><aside><a href="#interface">Local prototype</a>
+<a href="#method">Design and hints</a>
+<a href="#results">Five comparisons</a>
+<a href="#role">My role</a>
+<a href="#next">Next steps</a></aside><div>
+<section id="interface"><h2>Why block a plausible answer?</h2>
+<p>Learners can start by listing three terms and ask how adjacent terms cancel. Teachers inspect the draft separately. These local screenshots show an offline mock with a fixed sequence and varying initial values. The program runs the mathematical checks.</p>
+<figure class="pentad-shot"><a href="../../../assets/pentad-teacher01.png"><img src="../../../assets/pentad-teacher01.png" alt="Offline mock authoring controls"></a><figcaption>Teacher view · Completion, counterexample or exhausted revision budget.</figcaption></figure>
+<p>Starting at zero, the first increment is one. The candidate n² + 1 has the correct differences but gives 2 for the first term. That single counterexample blocks it.</p>
+<figure class="pentad-shot"><a href="../../../assets/pentad-teacher04.png"><img src="../../../assets/pentad-teacher04.png" alt="Expected 1, got 2. Release remains unapproved."></a><figcaption>Teacher view · Counterexample at n = 1. Open the image for full size.</figcaption></figure>
+</section>
+<section id="method"><h2>Hide the equality case. How much should a hint reveal?</h2>
+<p>I chose a lower bound of 5 attained at 3, then hid a square in the numerator. Learners see the expanded form. This synthetic teaching example sits outside the experiment.</p>
+<div class="family"><strong>For x > 0, find the minimum and where it occurs.</strong><div class="formula">(2x² − 7x + 28) / (x + 2)</div>
+<details><summary>H1 · Observe</summary>Can the denominator change sign?</details>
+<details><summary>H2 · Test</summary>Compare the values at 2, 3 and 4.</details>
+<details><summary>H3 · Rewrite</summary>Subtract the proposed bound times the denominator from the numerator.</details>
+<details><summary>H4 · Check</summary>Expand 2(x − 3)² and check whether its zero is allowed.</details>
+</div>
+<p>The quotient is 5 + 2(x − 3)² / (x + 2), minimized at 3. Replace 28 with b. The bound holds exactly when b ≥ 28, and is reached only for b = 28. Restore 28 and restrict x to x > 3. The value approaches 5 but never reaches it.</p>
+<p>In the workbench, the independent solver sees only the statement and domain. Checks cover selected identities and bounded integer counterexamples. Evidence stays with each version. Revisions restart solving until the budget runs out. Partial checks still require human review.</p>
+<figure class="pentad-shot"><a href="../../../assets/pentad-workflow.svg"><img src="../../../assets/pentad-workflow.svg" alt="Local prototype workflow diagram"></a><figcaption>Workflow diagram (Chinese) · Draft, solve independently, check and teach.</figcaption></figure>
+</section>
+<section id="results"><h2>Does construction guidance help?</h2>
+<p>Some earlier proofs silently changed the question. In T5-R5 I fixed coefficients and domains, then checked constraints, answers and proofs against the original. Twelve of 24 real model attempts passed. Six programmatic controls were scored separately.</p>
+<table><caption>Each group attempted three rational minima and three fixed-divisor problems for integer polynomials.</caption><thead><tr><th>ID</th><th>Source</th><th>Method</th><th>Pass</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>Standard</td><td>Direct</td><td>1/6</td></tr>
+<tr><th scope="row">B</th><td>Standard</td><td>Guided</td><td>1/6</td></tr>
+<tr><th scope="row">C</th><td>Reasoning</td><td>Direct</td><td>4/6</td></tr>
+<tr><th scope="row">D</th><td>Reasoning</td><td>Guided</td><td>6/6</td></tr>
+<tr><th scope="row">E</th><td>Program</td><td>Symbolic</td><td>6/6</td></tr>
+</tbody></table>
+<p>Reasoning produced more passes here. In C, one timeout and one truncation account for the entire gap to D. All four completed attempts passed. The independent benefit of guidance remains unclear. D repeated a problem and E used only two templates.</p>
+<p class="scope">Small exploration across two specifications. First attempts include repeats, with timeouts and truncations counted as failures. Budgets and order differed. Non-blind AI-assisted review awaits independent human review. These counts cannot establish overall accuracy or learning outcomes.</p>
+</section>
+<section id="role"><h2>My product and experiment decisions</h2>
+<p>Drawing on competition math and tutoring, I designed problem families, hint levels, experimental groups, failure scoring and human review rules. I ran the experiments locally and revised constraints after inspecting errors. AI assisted with implementation, testing and initial math review.</p>
+<p class="scope" lang="en">Python · SymPy · SQLite · Streamlit · LLM API · Git · Model Evaluation</p>
+</section>
+<section id="next"><h2>Will the idea transfer?</h2>
+<p>Difficulty, originality and hint quality remain uncalibrated. I plan to use independent blind review to check for repetitive templates, then test whether students recognize the same structure with fewer hints on new problems.</p></section>
+<div class="next"><a href="../keyboard2piano/index.html">Next · Keyboard2Piano →</a></div>
+    </div>
+   </div>
   </main>
   <footer>
    <span>

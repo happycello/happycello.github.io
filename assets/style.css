@@ -4,7 +4,7 @@ body {margin:auto; width:min(1160px,89%); background:#faf9f5; color:var(--ink); 
 a {color:var(--blue); text-decoration:none; display:inline-flex; align-items:center; min-height:44px}
 a:hover {text-decoration:underline; text-underline-offset:5px}
 a:focus-visible {outline:3px solid var(--blue); outline-offset:3px}
-header,nav,footer,.brand,.pending,.actions {display:flex; align-items:center; gap:24px}
+header,nav,footer,.brand,.actions {display:flex; align-items:center; gap:24px}
 header,footer {justify-content:space-between; padding:16px 0; font-size:15px}
 header {border-bottom:var(--line)}
 .brand {font:bold 23px Georgia; gap:10px; letter-spacing:-1px}
@@ -22,7 +22,7 @@ h1,h2,h3 {line-height:1.2; letter-spacing:-.035em}
 .roles {font-size:15px; margin-top:8px}
 #work h2 {font-size:24px; padding-bottom:18px; border-bottom:2px solid var(--ink)}
 .row {display:grid; grid-template-columns:40% 54%; justify-content:space-between; align-items:center; padding:42px 0; border-bottom:var(--line)}
-.row h1,h3,.soon h1 {font-size:clamp(29px,3.15vw,46px); margin:12px 0 6px}
+.row h1,h3 {font-size:clamp(29px,3.15vw,46px); margin:12px 0 6px}
 .row p {margin:17px 0; max-width:26em}
 .row b {font-weight:500; color:var(--blue)}
 small {font:14px/1.6 Consolas,"Microsoft YaHei",sans-serif}
@@ -34,12 +34,6 @@ figure a {cursor:zoom-in}
 img {border-radius:6px}
 article img {aspect-ratio:1.84; object-fit:cover; object-position:50% 61%}
 figcaption {font-size:14px; margin-top:9px}
-ol {background:#e2eee7; color:#205447; padding:7% 10%; list-style-position:inside; margin:0; border-radius:6px}
-li {font-size:clamp(17px,1.6vw,23px); padding:4% 0; border-bottom:1px solid #acc7bc}
-li::marker {font:16px Georgia}
-.pending {padding:35px 0; border-bottom:var(--line); flex-wrap:wrap}
-.pending a {font:bold 26px Arial}
-.pending small {margin-left:auto}
 .back {margin-top:20px; font-size:15px}
 .intro {padding-top:24px}
 .role {font-size:15px}
@@ -52,7 +46,6 @@ figure[class="04-mobile-sorting"] img {aspect-ratio:1.35; object-fit:cover; obje
 figure[class="04-mobile-sorting"] {max-width:490px; margin:auto}
 aside {position:sticky; top:24px; align-self:start; font-size:15px}
 aside a {display:flex; padding:6px 0}
-.soon {padding:12vh 0 30vh}
 footer {border-top:var(--line)}
 @media(max-width:900px){
  body {width:92%}
@@ -78,8 +71,6 @@ footer {border-top:var(--line)}
  article .actions {order:3}
  .row figure {margin-top:20px}
  .row h1,h3 {font-size:clamp(28px,7.9vw,36px)}
- .pending {display:grid;gap:4px}
- .pending small {margin:0}
  aside {position:static; border-bottom:var(--line); padding-bottom:20px; margin-bottom:32px}
  .detail {padding:20px 0}
  .detail section {padding-bottom:38px}
@@ -98,6 +89,24 @@ article .pao img {aspect-ratio:4/3}
 
 
 .download {margin-top:12px; font-size:15px; font-weight:bold}
-.soon .followup {max-width:38em; margin-top:40px}
-.soon .followup h2 {font-size:22px; margin-bottom:14px}
 
+.row .pentad-tagline {font:italic 21px/1.35 Georgia,serif; margin:12px 0}
+.pentad table {border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums}
+.pentad caption {text-align:left; font-size:15px; padding-bottom:10px; color:var(--muted)}
+.pentad th,.pentad td {border-bottom:var(--line); padding:10px 8px}
+.pentad thead {background:#edf2f8}
+.pentad tr > :last-child {color:var(--blue); text-align:right; font-weight:bold}
+.pentad .scope {font-size:15px; border-left:3px solid var(--blue); padding-left:15px}
+@media(max-width:767px){
+ .pentad table {font-size:14px; line-height:1.4}
+ .pentad th,.pentad td {padding:10px 3px}
+ .pentad tr > :not(:nth-child(3)) {white-space:nowrap; width:1%}
+}
+.pentad-shot img {aspect-ratio:auto; border:var(--line); background:white; padding:2%}
+.pentad .pentad-shot img {max-height:none; background:white}
+.pentad .pentad-shot {max-width:560px; margin:24px auto}
+.pentad .pentad-shot:has(img[src$="teacher04.png"]) {max-width:440px}
+.family {padding:clamp(16px,3vw,32px); background:#edf3fb; border-radius:6px}
+.family details {padding:10px 0; border-top:var(--line)}
+.family summary {cursor:pointer; color:var(--blue); font-weight:bold}
+.formula {font:clamp(19px,3.6vw,32px)/1.4 Georgia,serif; color:var(--blue); margin:18px 0}

@@ -35,20 +35,58 @@
      ← 返回作品
     </a>
    </div>
-   <section class="soon">
-    <small>
-     建设中
-    </small>
-    <h1>
-     Project Pentad
-    </h1>
-    <p>
-     AI 数学命题与质量评测系统
-    </p>
-    <section class="followup"><h2>规划方向</h2>
-     <p>我计划围绕同一数学结构生成不同难度的同源题族，让多个模型分工命题、独立求解和寻找反例，再由人工盲评题目质量。</p>
-    </section>
-   </section>
+   <section class="row intro" id="motivation">
+    <div>
+     <small>独立 AI 教育项目 · 研究原型 / 开发中</small>
+     <h1>Project Pentad</h1>
+     <b>AI for Mathematics Education</b>
+     <p class="pentad-tagline" lang="en">Beautiful Problems at Every Level.</p>
+     <p>数学竞赛和家教经历让我思考，换个条件，学生还能认出原来的解法吗？我把高中数学题按结构组织成题族，让学生卡住时只看下一步提示。</p><a class="primary" href="#results">查看实验结果 ↓</a></div>
+<figure class="pentad-shot"><a href="../../assets/pentad-student.png"><img src="../../assets/pentad-student.png" alt="数列题已展开前三层提示，可继续查看 H4"></a><figcaption>学习者视图 · 本地合成样例，提示按需展开</figcaption></figure></section>
+<div class="detail pentad"><aside><a href="#interface">本地原型</a>
+<a href="#method">命题与提示</a>
+<a href="#results">五组实验</a>
+<a href="#role">我的贡献</a>
+<a href="#next">后续验证</a></aside><div>
+<section id="interface"><h2>答案看起来对，为什么要拦下？</h2>
+<p>学生可以从列出前三项开始，按需查看相邻项如何抵消。教师在另一侧检查题目。以下是本机工作台的真实截图，离线 Mock 只演示固定数列及初值变化，数学检查由程序实际执行。</p>
+<figure class="pentad-shot"><a href="../../assets/pentad-teacher01.png"><img src="../../assets/pentad-teacher01.png" alt="离线 Mock 命题工作台"></a><figcaption>教师端 · 选择正常完成、数学反例或修订后预算耗尽。</figcaption></figure>
+<p>当初值为 0，第一步应加 1。候选式 n² + 1 虽然满足相邻项之差，却给出第一项 2。一个反例就足以阻断这份答案。</p>
+<figure class="pentad-shot"><a href="../../assets/pentad-teacher04.png"><img src="../../assets/pentad-teacher04.png" alt="第一项应为 1，候选值为 2，未批准发布"></a><figcaption>教师端 · 反例阻断。点击截图查看原图。</figcaption></figure>
+</section>
+<section id="method"><h2>先藏起等号，再决定提示到哪一步</h2>
+<p>命题时先选下界 5 和取等点 3，把平方项藏进分子。学习者看到的是展开式。下面这组独立设计的合成练习用于说明教学思路，未纳入实验。</p>
+<div class="family"><strong>当 x > 0，求下式的最小值和取等点。</strong><div class="formula">(2x² − 7x + 28) / (x + 2)</div>
+<details><summary>H1 · 观察</summary>分母的符号会变吗？</details>
+<details><summary>H2 · 试值</summary>比较 x 为 2、3、4 时的值。</details>
+<details><summary>H3 · 改写</summary>分子减去猜测的下界乘以分母，还剩什么？</details>
+<details><summary>H4 · 核对</summary>展开 2(x − 3)²，检查零点是否可取。</details>
+</div>
+<p>原式等于 5 + 2(x − 3)² / (x + 2)，在 x = 3 取到 5。把 28 换成 b，要始终不小于 5，就需要且只需要 b ≥ 28，只有 b = 28 可以取等。再恢复 28，改为 x > 3，值能无限接近 5，却再也取不到它。</p>
+<p>在工作台中，盲解只接收题面和定义域。程序检查限定形式的恒等式和有限整数范围内的反例，证据随版本保存。修订后重新盲解，预算耗尽就停止，局部通过仍须人工审核。</p>
+<figure class="pentad-shot"><a href="../../assets/pentad-workflow.svg"><img src="../../assets/pentad-workflow.svg" alt="本地原型流程说明图"></a><figcaption>流程说明图 · 命题、盲解、检查与教学</figcaption></figure>
+</section>
+<section id="results"><h2>构造指导能提高命题质量吗？</h2>
+<p>早期实验中，模型有时在证明里改了原题。T5-R5 固定系数与定义域，按原题检查硬性约束、答案和证明。24 次真实模型尝试中 12 次合格，另有 6 个程序构造参照。</p>
+<table><caption>每组各做 3 次分式最值、3 次整系数多项式固定因子问题。</caption><thead><tr><th>组</th><th>来源</th><th>方法</th><th>合格</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>标准</td><td>直接</td><td>1/6</td></tr>
+<tr><th scope="row">B</th><td>标准</td><td>构造指导</td><td>1/6</td></tr>
+<tr><th scope="row">C</th><td>推理</td><td>直接</td><td>4/6</td></tr>
+<tr><th scope="row">D</th><td>推理</td><td>构造指导</td><td>6/6</td></tr>
+<tr><th scope="row">E</th><td>程序</td><td>符号构造</td><td>6/6</td></tr>
+</tbody></table>
+<p>本轮推理模式合格稿更多。C 组一次超时、一次截断，其余四次全部合格，恰好解释了与 D 组的差距。构造指导的独立增益仍不明确。D 组出现重复题，E 组仅用两个模板。</p>
+<p class="scope">仅两种规格的小样本探索。按首次尝试计，重复保留，超时和截断计失败。预算和顺序不同，AI 辅助非盲复核，尚待独立人工审核。结果不能代表总体正确率或教学效果。</p>
+</section>
+<section id="role"><h2>我负责的产品与实验决策</h2>
+<p>我从竞赛与家教经历中确定研究方向，设计题族、提示层级、实验分组、失败计分和人工审核边界。在本地执行实验后，我根据错误修订命题约束。代码实现、测试和初步数学复核使用了 AI 辅助。</p>
+<p class="scope" lang="en">Python · SymPy · SQLite · Streamlit · LLM API · Git · Model Evaluation</p>
+</section>
+<section id="next"><h2>能算对，能教好吗？</h2>
+<p>难度、原创性和提示质量尚未校准。我计划先用独立人工盲评筛查模板重复，再用新题观察学生能否在更少提示下识别同一结构。</p></section>
+<div class="next"><a href="../keyboard2piano/index.html">下一篇 · Keyboard2Piano →</a></div>
+    </div>
+   </div>
   </main>
   <footer>
    <span>
